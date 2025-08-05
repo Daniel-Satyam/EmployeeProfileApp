@@ -1,0 +1,80 @@
+_schema-version: "3.2"
+ID: employeeProfileHr
+version: 0.0.1
+modules:
+- name: employeeProfileHr-destination-content
+  type: com.sap.application.content
+  requires:
+  - name: employeeProfileHr-destination-service
+    parameters:
+      content-target: true
+  - name: employeeProfileHr_html_repo_host
+    parameters:
+      service-key:
+        name: employeeProfileHr_html_repo_host-key
+  - name: uaa_employeeProfileHr
+    parameters:
+      service-key:
+        name: uaa_employeeProfileHr-key
+  parameters:
+    content:
+      instance:
+        destinations:
+        - Name: employeeProfileAppRouter_employeeProfileHr_html_repo_host
+          ServiceInstanceName: employeeProfileHr-html5-app-host-service
+          ServiceKeyName: employeeProfileHr_html_repo_host-key
+          sap.cloud.service: employeeProfileAppRouter
+        - Authentication: OAuth2UserTokenExchange
+          Name: employeeProfileAppRouter_uaa_employeeProfileHr
+          ServiceInstanceName: employeeProfileHr-xsuaa-service
+          ServiceKeyName: uaa_employeeProfileHr-key
+          sap.cloud.service: employeeProfileAppRouter
+        existing_destinations_policy: ignore
+  build-parameters:
+    no-source: true
+- name: employeeProfileHr_ui_deployer
+  type: com.sap.application.content
+  path: .
+  requires:
+  - name: employeeProfileHr_html_repo_host
+    parameters:
+      content-target: true
+  build-parameters:
+    build-result: resources
+    requires:
+    - artifacts:
+      - employeeProfileModule-content.zip
+      name: employeeProfileModule
+      target-path: resources/
+- name: employeeProfileModule
+  type: html5
+  path: employeeProfileModule
+  build-parameters:
+    builder: custom
+    commands:
+    - npm install
+    - npm run build
+    supported-platforms: []
+resources:
+- name: employeeProfileHr-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      version: 1.0.0
+    service: destination
+    service-name: employeeProfileHr-destination-service
+    service-plan: lite
+- name: employeeProfileHr_html_repo_host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: employeeProfileHr-html5-app-host-service
+    service-plan: app-host
+- name: uaa_employeeProfileHr
+  type: org.cloudfoundry.managed-service
+  parameters:
+    path: ./xs-security.json
+    service: xsuaa
+    service-name: employeeProfileHr-xsuaa-service
+    service-plan: application

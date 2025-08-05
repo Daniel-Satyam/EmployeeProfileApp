@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+
+  <!-- Import required libraries -->
+  <script src="https://unpkg.com/pptx@latest/dist/pptx.js"></script>
+  <script src="https://unpkg.com/jszip@latest/dist/jszip.min.js"></script>
+  <script src="https://unpkg.com/html2canvas@latest/dist/html2canvas.min.js"></script>
+  <script src="https://unpkg.com/file-saver@latest/dist/FileSaver.min.js"></script>
+  <!-- Link to the favicon -->
+  <link rel="icon" href="./images/mofa-logo.jpg" type="image/x-icon" />
+  <link rel="stylesheet" href="./css/stylesAdmin2.css" />
+  <title>Without Previous Experience</title>
+</head>
+
+<body class="body-style body-part">
+  <div id="loadingOverlay">Generating PDF, please wait...</div>
+
+  <div class="spinnerFullpage displayNone">
+    <div class="spinnerContainer">
+      <h1 class="spinner-text">Page Is Loading</h1>
+      <div class="spinner"></div>
+    </div>
+  </div>
+  <div class="pdf-main-container displayNone">
+    <div class="nav-bar">
+      <!-- <div id="google_translate_element"></div> -->
+
+      <button class="back btn">Back</button>
+      <!-- <select id="languageDropdown" class="langChange1">
+          <option value="ar_SA">Arabic</option>
+          <option value="en_US">English</option>
+        </select> -->
+      <!-- <button class="btnPpt btn">Export to PPT</button> -->
+      <button class="btnPdf btn">Export to PDF</button>
+    </div>
+
+    <!--New 1ST PAGE -->
+    <div class="container">
+      <div class="left-div1">
+        <div class="left-div11"></div>
+
+        <div class="outer-tag1">
+          <div class="bottom-right-content">
+
+            <div dir="rtl" lang="ar" style="font-size: 24px;">
+              <span class="langg">Click Logo For English</span>
+            </div>
+            <div class="langChange langBar">
+              <img width="55px" src="./images/languages.webp" style="margin-left: 2px;margin-top:2px;" />
+            </div>
+          </div>
+          <div class="language-wrapper" style="display: flex; justify-content: flex-end;margin-right: 180px; gap:12px">
+            <div class="languageContainer" style="display: flex; gap: 20px; flex-wrap: wrap;"></div>
+            <div class="inner-tag1">
+              <div class="mt1 common">
+                <div class="mother-tounge">English</div>
+                <div class="mother-tounge-label">Mother Tounge</div>
+              </div>
+              <div class="inner-tag1-image">
+                <div class="footer-image1-tag">
+                  <strong class="mother-tounge-tag">PR</strong>
+                </div>
+                <img width="45px" src="./images/messageBox.webp" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="right-div">
+        <div class="employee-outer-box">
+          <div class="image-outer-box">
+            <img class="employeeImage image-box" alt="Employee Photo" />
+          </div>
+
+          <div class="employee-details-box">
+            <span class="employeename namePlaceHolder">Employee Name</span>
+            <br />
+
+            <span class="position1 positionPlaceHolder">Position</span>
+          </div>
+          <div class="tri triangle"></div>
+        </div>
+
+        <!-- NO OF Years -->
+
+        <div class="outer-user-detail">
+          <div class="detail-circle">
+            <img class="detail-image" src="./images/growth.png" />
+          </div>
+          <div class="user-detail-heading color headingYow1">
+            عدد سنوات العمل في الوزارة
+          </div>
+
+          <div dir="rtl" class="user-detail-sub-heading noOfYearsPlaceHolder"></div>
+        </div>
+
+        <!-- DATE OF BIRTH -->
+        <div class="outer-user-detail">
+          <div class="detail-circle">
+            <img class="detail-image" src="./images/calender.png" />
+          </div>
+          <div class="user-detail-heading color headingDob1">
+            تاريخ الميلاد
+          </div>
+
+          <div dir="rtl" class="user-detail-sub-heading dob dobPlaceHolder"></div>
+        </div>
+
+        <!-- MARITAL STATUS -->
+        <div class="outer-user-detail">
+          <div class="detail-circle">
+            <img class="detail-image" src="./images/avatar.png" />
+          </div>
+          <div class="user-detail-heading color headingMs1">
+            الحالة الإجتماعية
+          </div>
+
+          <div dir="rtl" class="user-detail-sub-heading maritalStatusPlaceHolder"></div>
+        </div>
+
+        <!-- GLOBAL -->
+        <div class="outer-user-detail">
+          <div class="detail-circle">
+            <img class="detail-image" src="./images/region.png" />
+          </div>
+          <div class="user-detail-heading color headingRegion">
+            المسار الجغرافي
+          </div>
+
+          <div class="user-detail-sub-heading regionPlaceHolder1"></div>
+          <div class="user-detail-sub-heading regionPlaceHolder2"></div>
+          <div class="user-detail-sub-heading regionPlaceHolder3"></div>
+        </div>
+
+        <!-- CLASS -->
+        <div class="outer-user-detail">
+          <div class="detail-circle">
+            <img class="detail-image" src="./images/classImg.png" />
+          </div>
+          <div class="user-detail-heading color headingGP1">الدرجة</div>
+
+          <div class="user-detail-sub-heading classPlaceHolder"></div>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="outer-user-detail">
+          <div class="detail-circle">
+            <img class="detail-image" src="./images/contact.png" />
+          </div>
+          <div class="user-detail-heading color headingCntct1">
+            معلومات التواصل
+          </div>
+
+          <div class="user-detail-sub-heading phonePlaceHolder"></div>
+          <div class="user-detail-sub-heading emailPlaceHolder"></div>
+        </div>
+      </div>
+    </div>
+
+    <!--New 2nd PAGE -->
+    <div class="container container2 displayNone">
+      <div class="left-div2">
+        <!-- style="margin-left: 360px; margin-top: 50px;" -->
+
+        <!-- TALENT -->
+        <div class="first-part talentHeading displayNone" style="margin-top: 24px">
+          <div dir="rtl" lang="ar" style="margin-top: 24px" class="heading">
+            <span class="talent2">إدارة المواهب </span>
+          </div>
+          <div class="circle">
+            <img width="45px" src="./images/whiteBoard.png"
+              style="position: absolute; z-index: 2; right: 2px; top: 6px" />
+          </div>
+        </div>
+
+        <div class="arrow-table talentArrowTable displayNone">
+          <div class="arrow-line-vertical" style="font-weight: bold">
+            <span class="rotate">Potential</span>
+          </div>
+          <table class="xy-table xy-table-adjust1">
+            <tr>
+              <td style="background-color: #fceec3;position: relative;" class="tl-td1">Potential Performer<div
+                  class="circleDot displayNone"></div>
+              </td>
+              <td style="background-color: #b1dbb6;position: relative;" class="tl-td2">Emerging Talent<div
+                  class="circleDot displayNone"></div>
+              </td>
+              <td style="background-color: #b3dab7;position: relative;" class="tl-td3">Top Talent<div
+                  class="circleDot displayNone"></div>
+              </td>
+            </tr>
+            <tr>
+              <td style="background-color: #f6a5a0;position: relative;" class="tl-td4">
+                Inconsistent Performer<div class="circleDot displayNone"></div>
+              </td>
+              <td style="background-color: #fdeec4;position: relative;" class="tl-td5">Core Performer<div
+                  class="circleDot displayNone"></div>
+              </td>
+              <td style="background-color: #b1dbb6;position: relative;" class="tl-td6">Rising Talent<div
+                  class="circleDot displayNone"></div>
+              </td>
+            </tr>
+            <tr>
+              <td style="background-color: #dca099;position: relative;" class="tl-td7">Talent Risk<div
+                  class="circleDot displayNone"></div>
+              </td>
+              <td style="background-color: #fceec3;position: relative;" class="tl-td8">Effective Performer<div
+                  class="circleDot displayNone"></div>
+              </td>
+              <td style="background-color: #fceec3;position: relative;" class="tl-td9">Valued Performer<div
+                  class="circleDot displayNone"></div>
+              </td>
+            </tr>
+          </table>
+          <!--
+            <div class="crcl-div">
+              <div class="cccircle"></div>
+            </div>
+            -->
+        </div>
+        <div class="arrow-line-horizontal talentArrowHorizontalTable displayNone">
+          <span style="margin-left: 200px; font-size: 22px; font-weight: bold">Performance</span>
+        </div>
+
+        <!-- style="margin-left: 250px; margin-top: 50px" -->
+        <!-- ASSESSMENT SUMMARY -->
+        <div class="first-part AssessmentSumrHeading displayNone" style="margin-top: 50px">
+          <div dir="rtl" lang="ar" style="margin-top: 24px" class="heading">
+            <span class="assmnt-summary2">ملخص مركز التقييم</span>
+          </div>
+          <div class="circle">
+            <img width="45px" src="./images/whiteBoard.png"
+              style="position: absolute; z-index: 2; right: 2px; top: 6px" />
+          </div>
+        </div>
+        <!-- <div class="heading" style="margin-top: 50px; margin-bottom: 20px">
+            <span class="assmnt-summary2">ملخص مركز التقييم</span>
+          </div> -->
+        <!-- Dynamic Graph -->
+        <div class="chart-container AssessmentSumrData displayNone">
+          <div class="chart" id="chart"></div>
+        </div>
+        <!-- filled circle -->
+        <div class="circle-container-body AssessmentCircle displayNone">
+          <!-- <div class="divdiv"> -->
+          <div class="circle-container">
+            <svg width="90" height="90">
+              <circle cx="45" cy="45" r="25" class="circle-background" />
+              <circle cx="45" cy="45" r="25" class="circle-fill" />
+            </svg>
+            <div class="percentage-text" id="percentageText">0%</div>
+          </div>
+          <p class="dummy-text">Competency Test Result</p>
+          <!-- </div> -->
+        </div>
+
+        <!-- PROMOTION HISTORY -->
+        <div class="first-part promHeading displayNone" style="margin-top: 44px">
+          <div dir="rtl" lang="ar" style="margin-top: 24px" class="heading">
+            <span class="promotion2">سجل الترقيات</span>
+          </div>
+          <div class="circle">
+            <img width="60px" src="./images/handShake.png"
+              style="position: absolute; z-index: 2; right: 2px; top: 6px" />
+          </div>
+        </div>
+        <div class="sub-detail2-0 displayNone"></div>
+
+        <div class="outer-tag1">
+          <div class="bottom-right-content">
+
+            <div dir="rtl" lang="ar" style="font-size: 24px;">
+              <span class="langg">Click Logo For English</span>
+            </div>
+            <div class="langChange langBar">
+              <img width="55px" src="./images/languages.webp" style="margin-left: 2px;margin-top:2px;" />
+            </div>
+          </div>
+          <div class="language-wrapper"
+            style="display: flex; justify-content: flex-end;margin-right: 180px; gap:12px">
+            <div class="languageContainer" style="display: flex; gap: 20px; flex-wrap: wrap;">
+            </div>
+            <div class="inner-tag1">
+              <div class="mt1 common">
+                <div class="mother-tounge">English</div>
+                <div class="mother-tounge-label">Mother Tounge</div>
+              </div>
+              <div class="inner-tag1-image">
+                <div class="footer-image1-tag">
+                  <strong class="mother-tounge-tag">PR</strong>
+                </div>
+                <img width="45px" src="./images/messageBox.webp" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-div">
+        <div class="employee-outer-box">
+          <div class="image-outer-box">
+            <img class="employeeImage image-box" alt="Employee Photo" />
+          </div>
+
+          <div class="employee-details-box">
+            <span class="employeename">{employeename}</span>
+            <br />
+
+            <span class="position1 positionPlaceHolder">{position}</span>
+          </div>
+          <div class="tri triangle"></div>
+        </div>
+
+        <!-- NO OF Years -->
+        <div class="outer-user-detail">
+          <div class="detail-circle">
+            <img class="detail-image" src="./images/growth.png" />
+          </div>
+          <div class="user-detail-heading color headingYow1">
+            عدد سنوات العمل في الوزارة
+          </div>
+
+          <div class="user-detail-sub-heading noOfYearsPlaceHolder"></div>
+        </div>
+
+        <!-- DATE OF BIRTH -->
+        <div class="outer-user-detail">
+          <div class="detail-circle">
+            <img class="detail-image" src="./images/calender.png" />
+          </div>
+          <div class="user-detail-heading color headingDob1">
+            تاريخ الميلاد
+          </div>
+
+          <div dir="rtl" class="user-detail-sub-heading dob"></div>
+        </div>
+
+        <!-- MARITAL STATUS -->
+        <div class="outer-user-detail">
+          <div class="detail-circle">
+            <img class="detail-image" src="./images/avatar.png" />
+          </div>
+          <div class="user-detail-heading color headingMs1">
+            الحالة الإجتماعية
+          </div>
+
+          <div dir="rtl" class="user-detail-sub-heading maritalStatusPlaceHolder"></div>
+        </div>
+
+        <!-- GLOBAL -->
+        <div class="outer-user-detail">
+          <div class="detail-circle">
+            <img class="detail-image" src="./images/region.png" />
+          </div>
+          <div class="user-detail-heading color headingRegion">
+            المسار الجغرافي
+          </div>
+
+          <div class="user-detail-sub-heading regionPlaceHolder1"></div>
+          <div class="user-detail-sub-heading regionPlaceHolder2"></div>
+          <div class="user-detail-sub-heading regionPlaceHolder3"></div>
+        </div>
+
+        <!-- CLASS -->
+        <div class="outer-user-detail">
+          <div class="detail-circle">
+            <img class="detail-image" src="./images/classImg.png" />
+          </div>
+          <div class="user-detail-heading color headingGP1">الدرجة</div>
+
+          <div class="user-detail-sub-heading classPlaceHolder"></div>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="outer-user-detail">
+          <div class="detail-circle">
+            <img class="detail-image" src="./images/contact.png" />
+          </div>
+          <div class="user-detail-heading color headingCntct1">
+            معلومات التواصل
+          </div>
+
+          <div class="user-detail-sub-heading phonePlaceHolder"></div>
+          <div class="user-detail-sub-heading emailPlaceHolder"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/scriptAdmin2.js"></script>
+</body>
+
+</html>

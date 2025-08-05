@@ -1,0 +1,36 @@
+{
+  "xsappname": "employeeProfile-xsuaa",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.employeeProfileHR",
+      "description": "HR Access"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "employeeProfileHR",
+      "description": "HR Access",
+      "scope-references": [
+        "$XSAPPNAME.employeeProfileHR"
+      ]
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "employeeProfileHR",
+      "description": "employeeProfile HR who will have complete control of the app",
+      "role-template-references": [
+        "$XSAPPNAME.employeeProfileHR"
+      ]
+    }
+  ],
+  "oauth2-configuration": {
+    "token-validity": 3600,
+    "redirect-uris": [
+      "https://*/**"
+    ]
+  },
+  "authorities-inheritance": false
+}

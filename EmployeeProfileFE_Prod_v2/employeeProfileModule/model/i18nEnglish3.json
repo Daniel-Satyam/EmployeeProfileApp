@@ -1,0 +1,97 @@
+{
+  "headers1": [
+    {
+      "headerTitle": "Work Experience"
+    },
+
+    {
+      "headerTitle": "Educational Qualifications"
+    },
+
+    {
+      "headerTitle": "Training"
+    },
+    {
+      "headerTitle": "Performance Evaluation"
+    },
+    {
+      "headerTitle": "Promotion History"
+    }
+  ],
+
+  "headers3": [
+    {
+      "headerTitle": "Work Experience"
+    },
+
+    {
+      "headerTitle": "Educational Qualifications"
+    },
+
+    {
+      "headerTitle": "Training"
+    },
+    {
+      "headerTitle": "Performance Evaluation"
+    }
+  ],
+  "headers4": [
+    {
+      "headerTitle": "Work Experience"
+    },
+
+    {
+      "headerTitle": "Educational Qualifications"
+    },
+
+    {
+      "headerTitle": "Training"
+    },
+    {
+      "headerTitle": "Performance Evaluation"
+    },
+    {
+      "headerTitle": "Promotion History"
+    }
+  ],
+
+  "headers6": [
+    {
+      "headerTitle": "Work Experience"
+    },
+
+    {
+      "headerTitle": "Educational Qualifications"
+    },
+
+    {
+      "headerTitle": "Training"
+    },
+    {
+      "headerTitle": "Performance Evaluation"
+    },
+    {
+      "headerTitle": "Promotion History"
+    }
+  ],
+  "promotionHistory": "Promotion History",
+  "talent": "Assessment Mapping",
+  "assmntSummary": "Assessment Summary",
+  "headingYow": "Number of Years Working in MOFA",
+  "headingDob": "Date of Birth",
+  "headingMs": "Marital Status",
+  "headingRegion": "Geographical Path",
+  "headingGP": "Class",
+  "headingCntct": "Contact Information",
+  "langg": "Languages",
+  "regionPlaceHolder2": "Work outside the country: Yes / No",
+  "regionPlaceHolder2Yes": "Work outside the country: Yes",
+  "regionPlaceHolder2No": "Work outside the country: No",
+  "regionPlaceHolder3": "Work in difficult areas:",
+  "regionPlaceHolder3Yes": "Work in difficult areas: Yes",
+  "regionPlaceHolder3No": "Work in difficult areas: No",
+  "motherToungeLabel": "Mother Tongue",
+  "engLanguage": "English Language",
+  "Score": "Score",
+  "Yes": "Yes"
+}

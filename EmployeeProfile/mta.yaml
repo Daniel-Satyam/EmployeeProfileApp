@@ -1,0 +1,66 @@
+_schema-version: "3.1"
+ID: employeeprofile
+version: 1.0.0
+description: "Employee Profile Application with XSUAA and App Router."
+parameters:
+  enable-parallel-deployments: true
+  memory: 1024M
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - ./node_modules/.bin/cds build --production
+modules:
+  # App Router Module
+  - name: employeeprofile-app-router
+    type: approuter.nodejs
+    path: .
+    parameters:
+      keep-existing-routes: true
+      disk-quota: 2048M
+      memory: 1024M
+    requires:
+      - name: employeeprofile-xsuaa
+      
+
+  # CAP Backend Module
+  - name: employeeprofile-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      buildpack: nodejs_buildpack
+    build-parameters:
+      builder: npm
+    provides:
+      - name: srv-api 
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: employeeprofile-destination
+      - name: employeeprofile-connectivity
+      - name: employeeprofile-xsuaa
+      
+
+resources:
+  # Destination Service
+  - name: employeeprofile-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+
+  # Connectivity Service
+  - name: employeeprofile-connectivity
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: connectivity
+      service-plan: lite
+
+  # XSUAA Service
+  - name: employeeprofile-xsuaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json

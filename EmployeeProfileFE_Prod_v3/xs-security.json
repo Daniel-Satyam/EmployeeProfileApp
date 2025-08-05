@@ -1,0 +1,36 @@
+{
+  "xsappname": "employeeprofilehr",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of called application",
+  "scopes": [
+    {
+      "name": "uaa.user",
+      "description": "UAA"
+    },
+    {
+      "name": "$XSAPPNAME.employeeProfileAdmin",
+      "description": "Admin Access"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Token_Exchange",
+      "description": "UAA",
+      "scope-references": [
+        "uaa.user"
+      ]
+    },
+    {
+      "name": "employeeProfileAdmin",
+      "description": "Admin Access",
+      "scope-references": ["$XSAPPNAME.employeeProfileAdmin"]
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "employeeProfileAdmin",
+      "description": "employeeProfile Admin who will have complete control of the app",
+      "role-template-references": ["$XSAPPNAME.employeeProfileAdmin"]
+    }
+  ]
+}

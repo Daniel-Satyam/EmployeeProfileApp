@@ -1,0 +1,29 @@
+{
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/serviceCatalog/(.*)$",
+      "target": "$1",
+      "localDir": "app"
+      
+    },
+    {
+      "source": "^/home.html$",
+      "target": "/home.html",
+      "localDir": "app"
+    },
+    {
+      "source": "^/index.html$",
+      "target": "/index.html",
+      "localDir": "app"
+    },
+    {
+      "source": "^/(.*)$",
+      "target": "/$1",
+      "localDir": "app"
+    }
+  ],
+  "welcomeFile": "/home.html"
+}
+
+

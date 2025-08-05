@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- Link to the favicon -->
+    <link rel="icon" href="./images/mofa-logo.jpg" type="image/x-icon" />
+    <link rel="stylesheet" href="./css/stylesAdmin.css" />
+    <title>Admin</title>
+  </head>
+  <body>
+    <div class="loginPage">
+      <div class="leftRectangle">
+        <h2 class="loginPageName">الملف الشخصي للموظف</h2>
+      </div>
+      <div class="rightRectangle">
+        <div class="central centralInputArb">
+          <h2 class="empHead empHeadingArb empHeading">الرجاء تحديد خيار</h2>
+          <div class="empIdInput employeeIdInputArb">
+            <h4 class="employeeIdI">رقم الموظف</h4>
+            <input
+              class="input-form"
+              type="text"
+              id="userId"
+              name="userId"
+              required
+              placeholder="أدخل رقم الموظف..."
+            />
+            
+          </div>
+          <form class="empIdInput " id="optionsForm">
+
+            <label class="radio4 disabled">
+              <input type="radio" name="options" value="4" checked />
+              الملف الأساسي</label
+            ><br />
+            
+            <label class="radio1 disabled">
+              <input  type="radio" name="options" value="1" />
+              ملف شامل</label
+            ><br />
+
+            <label class="radio2 disabled">
+              <input type="radio" name="options" value="2" />
+              الملف الشخصي دون خبرة سابقة </label
+            ><br />
+
+            <label class="radio3 disabled">
+              <input type="radio" name="options" value="3" />
+              الملف الشخصي بدون خبرة سابقة وبدون كفاءات وتقييم مركزي </label
+            ><br />
+
+            
+
+            
+
+            <button type="button" class="submitBtn btn">Submit</button>
+          </form>
+        </div>
+
+        <!-- <div class="langChange langChangerArb langChnager">
+          <button class="btn btnEng">En</button>
+          <button class="btn btnArb">Ar</button>
+        </div> -->
+        <button class="btn backBtn langChange langChangerArb">Back</button>
+      </div>
+    </div>
+
+    
+
+    <!-- <script src="./js/script.js"></script> -->
+    <script type="module" src="./js/scriptAdmin.js"></script>
+  </body>
+</html>
